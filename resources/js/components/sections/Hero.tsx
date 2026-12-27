@@ -4,7 +4,7 @@ export default function Hero() {
     return (
         <section
             id="home"
-            className="site-container py-18 min-[1000px]:py-28"
+            className="site-container py-18 min-[1000px]:pt-12 min-[1000px]:pb-12"
         >
             <div className="grid items-center gap-12 min-[1000px]:grid-cols-[7fr_5fr] min-[1000px]:gap-18">
 

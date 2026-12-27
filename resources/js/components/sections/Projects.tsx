@@ -7,7 +7,7 @@ export default function Projects() {
     const [activeIndex, setActiveIndex] = useState(0);
 
     return (
-        <section id="projects" className="site-container py-18 min-[1000px]:py-2">
+        <section id="projects" className="site-container py-18 min-[1000px]:pt-16">
             <div className="mb-8 text-center">
                 <h2 className="font-heading text-4xl font-bold">
                     My projects
