@@ -1,0 +1,16 @@
+{
+    "navigation": {
+        "projects": "Projects",
+        "expertise": "Expertise",
+        "about": "About",
+        "contact": "Contact"
+    },
+    "hero": {
+        "intro": "Informatics student of Asia Cyber University",
+        "role": "Aspiring Software Engineer, AI Specialization",
+        "description": "Building the foundations of scalable, secure and intelligent software, one honest commit at a time",
+        "viewProjects": "View projects",
+        "contact": "Get in touch",
+        "portrait": "Your portrait photo, 4:5"
+    }
+}

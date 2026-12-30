@@ -1,6 +1,8 @@
 import { ArrowRight, UserRound } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function Hero() {
+    const { t } = useTranslation();
     return (
         <section
             id="home"
@@ -16,7 +18,7 @@ export default function Hero() {
                         />
 
                         <p className="text-sm text-muted">
-                            Informatics student of Asia Cyber University
+                            {t('hero.intro')}
                         </p>
                     </div>
 
@@ -28,11 +30,11 @@ export default function Hero() {
                     </h1>
 
                     <p className="mt-5 font-heading text-[21px] leading-snug font-medium min-[1000px]:text-[25px]">
-                        Aspiring Software Engineer, AI Specialization
+                        {t('hero.role')}
                     </p>
 
                     <p className="mt-5 max-w-lg text-muted">
-                        Building the foundations of scalable, secure and intelligent software, one honest commit at a time
+                        {t('hero.description')}
                     </p>
 
                     <div className="mt-8 flex flex-wrap gap-3">
@@ -40,7 +42,7 @@ export default function Hero() {
                             href="#projects"
                             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-sm font-semibold text-background transition-opacity hover:opacity-85"
                         >
-                            View projects
+                            {t('hero.viewProjects')}
                             <ArrowRight size={17} aria-hidden="true" />
                         </a>
 
@@ -48,7 +50,7 @@ export default function Hero() {
                             href="#contact"
                             className="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-background px-6 text-sm font-semibold transition-colors hover:bg-soft"
                         >
-                            Get in touch
+                            {t('hero.contact')}
                         </a>
                     </div>
                 </div>
@@ -68,7 +70,7 @@ export default function Hero() {
                         />
 
                         <p className="text-sm">
-                            Your portrait photo, 4:5
+                            {t('hero.portrait')}
                         </p>
                     </div>
                 </div>

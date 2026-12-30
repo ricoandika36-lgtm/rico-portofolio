@@ -8,7 +8,7 @@ function Playground() {
                 <span className="text-sm text-[#8o8085]">
                     Type a prompt...
                 </span>
-                <span className="rounded-[7px] bg-[#a8462a] px-3.5 py-0.5 text-xs text-white">
+                <span className="rounded-[7px] bg-[#526b49] px-3.5 py-0.5 text-xs text-white">
                     Run
                 </span>
             </div>
@@ -51,7 +51,7 @@ function FineTuning() {
 function Api() {
     return (
         <div className="space-y-3">
-            <div className="min-h-37.5 rounded-[10px] bg-[#3a1f18] p-4">
+            <div className="min-h-37.5 rounded-[10px] bg-[#1e2b23] p-4">
                 <PlaceholderLines widths={[35, 70, 55, 62, 25]}
                     color="#7e4e3d" />
             </div>
@@ -73,10 +73,10 @@ export default function TyphonMockup() {
             name="Typhon"
             slug="Typhon"
             colors={{
-                primary: '#ffc9ac',
-                text: '#4a2113',
-                active: 'rgba(74,45,20,.13)',
-                button: '#a8462a',
+                primary: '#c5d3b9',
+                text: '#24362b',
+                active: 'rgba(36,54,43,.13)',
+                button: '#526b49',
             }}
             menu={[
                 'Playground',
@@ -110,8 +110,8 @@ export default function TyphonMockup() {
             phoneAction="Run"
             phoneContent={
                 <div className="m-3.5 flex min-h-0 flex-1 flex-col gap-3">
-                    <div className="ml-[25%] rounded-[10px] bg-[#ffc9ac] p-3">
-                        <PlaceholderLines widths={[70]} color="#d9a58b" />
+                    <div className="ml-[25%] rounded-[10px] bg-[#c5d3b9] p-3">
+                        <PlaceholderLines widths={[70]} color="#94a689" />
                     </div>
                     <div className="mockup-box mr-[15%]">
                         <PlaceholderLines widths={[90, 75, 85, 40]} />

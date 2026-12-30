@@ -1,0 +1,16 @@
+{
+    "navigation": {
+        "projects": "プロジェクト",
+        "expertise": "技術分野",
+        "about": "プロフィール",
+        "contact": "お問い合わせ"
+    },
+    "hero": {
+        "intro": "Informatics student of Asia Cyber University",
+        "role": "Aspiring Software Engineer, AI Specialization",
+        "description": "一つひとつのコミットを積み重ね、拡張性が高く、安全でインテリジェントなソフトウェアの基盤を築いています",
+        "viewProjects": "プロジェクトを見る",
+        "contact": "お問い合わせ",
+        "portrait": "プロフィール写真、4:5"
+    }
+}

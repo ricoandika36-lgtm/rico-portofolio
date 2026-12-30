@@ -1,0 +1,16 @@
+{
+    "navigation": {
+        "projects": "Proyek",
+        "expertise": "Fokus teknis",
+        "about": "Tentang saya",
+        "contact": "Kontak"
+    },
+    "hero": {
+        "intro": "Informatics student of Asia Cyber University",
+        "role": "Aspiring Software Engineer, AI Specialization",
+        "description": "Membangun fondasi software yang skalabel, aman, dan cerdas melalui setiap commit",
+        "viewProjects": "Lihat proyek",
+        "contact": "Hubungi saya",
+        "portrait": "Foto profil, 4:5"
+    }
+}

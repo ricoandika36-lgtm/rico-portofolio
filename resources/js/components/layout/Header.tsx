@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun, Menu, X } from 'lucide-react';
+import LanguageSwitcher from "../ui/LanguageSwitcher";
+import { useTranslation } from "react-i18next";
 
 const navigation = [
-    { label: 'Projects', href: '#projects' },
-    { label: 'Expertise', href: '#expertise' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'navigation.projects', href: '#projects' },
+    { label: 'navigation.expertise', href: '#expertise' },
+    { label: 'navigation.about', href: '#about' },
+    { label: 'navigation.contact', href: '#contact' },
 ];
 
 export default function Header() {
     const [theme, setTheme] = useState<'light' | 'dark'>('light');
     const [menuOpen, setMenuOpen] = useState(false);
+    const { t } = useTranslation();
 
     useEffect(() => {
         const savedTheme =
@@ -48,12 +51,13 @@ export default function Header() {
                             href={item.href}
                             className="text-sm text-muted transition-colors hover:text-accent"
                         >
-                            {item.label}
+                            {t(item.label)}
                         </a>
                     ))}
                 </nav>
 
                 <div className="flex items-center gap-2">
+                    <LanguageSwitcher />
                     <button
                         type="button"
                         onClick={themeToggle}

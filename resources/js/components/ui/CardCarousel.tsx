@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import type { CSSProperties } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Award, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface CardItem {
     id: string;
@@ -9,21 +9,23 @@ interface CardItem {
     status: string;
     color: string;
     textColor: string;
-    stack: string[];
+    stack?: string[];
     artwork?: string;
 }
 
-interface CardCaraouselProps {
+interface CardCarouselProps {
     items: CardItem[];
     activeIndex: number;
     onSelect: (index: number) => void;
+    variant?: 'project' | 'credential';
 }
 
 export default function CardCarousel({
     items,
     activeIndex,
     onSelect,
-}: CardCaraouselProps) {
+    variant = 'project',
+}: CardCarouselProps) {
     const [showAll, setShowAll] = useState(false);
     const touchStart = useRef(0);
 
@@ -90,6 +92,7 @@ export default function CardCarousel({
                             type="button"
                             className="showcase-card"
                             data-card={item.id}
+                            data-variant={variant}
                             data-active={selected}
                             data-visible={visible}
                             aria-pressed={selected}
@@ -114,7 +117,13 @@ export default function CardCarousel({
                                     <span className="card-diamond" />
                                 </span>
 
-                                {item.artwork ? (
+                                {variant === 'credential' ? (
+                                    <Award
+                                        className="credential-seal"
+                                        strokeWidth={1.25}
+                                        aria-hidden="true"
+                                    />
+                                ) : item.artwork ? (
                                     <img
                                         src={item.artwork}
                                         alt=""
@@ -138,13 +147,15 @@ export default function CardCarousel({
                                     {item.subtitle}
                                 </span>
 
-                                <span className="card-stack">
-                                    {item.stack.map((tech) => (
-                                        <span key={tech} className="card-chip">
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </span>
+                                {item.stack && item.stack.length > 0 && (
+                                    <span className="card-stack">
+                                        {item.stack.map((tech) => (
+                                            <span key={tech} className="card-chip">
+                                                {tech}
+                                            </span>
+                                        ))}
+                                    </span>
+                                )}
 
                                 <span className="card-status">
                                     {item.status}
@@ -175,7 +186,7 @@ export default function CardCarousel({
                                 aria-label={`Select ${item.name}`}
                                 aria-pressed={index === activeIndex}
                                 onClick={() => onSelect(index)}
-                                className="flex size-11 cursor-poiter items-center justify-center"
+                                className="flex size-11 cursor-pointer items-center justify-center"
                             >
                                 <span
                                     className={`h-2 rounded-full transition-all ${index === activeIndex
@@ -203,41 +214,45 @@ export default function CardCarousel({
                 </button>
             </div>
 
-            {total > 5 && (
-                <div className="mt-6 text-center">
-                    <button
-                        type="button"
-                        onClick={() => setShowAll(!showAll)}
-                        aria-expanded={showAll}
-                        className="min-h-11 cursor-pointer text-sm font-semibold text-accent"
-                    >
-                        {showAll ? 'Hide all' : 'View all'}
-                    </button>
-                </div>
-            )}
-
-            {showAll && total > 5 && (
-                <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
-                    {items.map((item, index) => (
+            {
+                total > 5 && (
+                    <div className="mt-6 text-center">
                         <button
-                            key={item.id}
                             type="button"
-                            onClick={() => {
-                                onSelect(index);
-                                setShowAll(false);
-                            }}
-                            className="cursor-pointer rounded-xl border border-border bg-card p-6"
+                            onClick={() => setShowAll(!showAll)}
+                            aria-expanded={showAll}
+                            className="min-h-11 cursor-pointer text-sm font-semibold text-accent"
                         >
-                            <h3 className="font-heading font-bold">
-                                {item.name}
-                            </h3>
-                            <p className="text-sm text-muted">
-                                {item.status}
-                            </p>
+                            {showAll ? 'Hide all' : 'View all'}
                         </button>
-                    ))}
-                </div>
-            )}
-        </div>
+                    </div>
+                )
+            }
+
+            {
+                showAll && total > 5 && (
+                    <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
+                        {items.map((item, index) => (
+                            <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => {
+                                    onSelect(index);
+                                    setShowAll(false);
+                                }}
+                                className="cursor-pointer rounded-xl border border-border bg-card p-6"
+                            >
+                                <h3 className="font-heading font-bold">
+                                    {item.name}
+                                </h3>
+                                <p className="text-sm text-muted">
+                                    {item.status}
+                                </p>
+                            </button>
+                        ))}
+                    </div>
+                )
+            }
+        </div >
     );
 }
